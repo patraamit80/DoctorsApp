@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MADHUSEVA SADAN Clinic Portal</title>
+    <!-- Modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- App Container -->
+    <div id="app" class="app-container">
+        <!-- Notification Toast -->
+        <div id="toast" class="toast hidden">Message</div>
+
+        <!-- Landing Page View -->
+        <section id="role-view" class="view active">
+            <!-- Hero / Role Selection -->
+            <div class="landing-hero centered-dev" style="min-height: 60vh;">
+                <div class="auth-card colorful-card">
+                    <div class="brand">
+                        <div class="logo logo-vibrant">MS</div>
+                        <h1>MADHUSEVA SADAN</h1>
+                        <p>Welcome! How can we help you today?</p>
+                    </div>
+                    <div class="role-buttons">
+                        <button id="btn-patient-role" class="btn btn-primary btn-lg w-full shadow-effect mb-4">I am a Patient</button>
+                        <button id="btn-doctor-role" class="btn btn-outline btn-lg w-full shadow-effect">I am a Doctor</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Informational Sections -->
+            <div class="landing-container">
+                <div class="info-grid">
+                    <!-- About Our Doctor -->
+                    <div class="info-card glassy-card shadow-lg text-center p-card">
+                        <h3 class="text-primary-dark">👨‍⚕️ About Our Doctor</h3>
+                        <p class="mt-2 text-muted">A highly experienced specialist dedicated to delivering personalized, premium care.</p>
+                        <ul class="text-muted text-left mt-4" style="list-style: none; padding-left: 0;">
+                            <li style="margin-bottom: 0.5rem;">✓ 15+ Years Experience</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Board Certified</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Compassionate approach</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Visiting Times -->
+                    <div class="info-card glassy-card shadow-lg text-center p-card">
+                        <h3 class="text-primary-dark">🕒 Visiting Times</h3>
+                        <div class="mt-4" id="home-visiting-time">
+                            <!-- Populated dynamically via JS -->
+                            <p class="text-muted font-bold text-primary">Loading...</p>
+                        </div>
+                        <p class="text-muted mt-4" style="font-size: 0.85rem; border-top: 1px dashed var(--border-color); padding-top: 1rem;">Note: Times are updated regularly by the doctor.</p>
+                    </div>
+
+                    <!-- Healthy Tips -->
+                    <div class="info-card glassy-card shadow-lg text-center p-card">
+                        <h3 class="text-primary-dark">💡 Healthy Tips</h3>
+                        <div class="daily-tip mt-4 text-left p-4" style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success-color); border-radius: 8px;">
+                            <strong>Hydration is key:</strong> Aim to drink at least 8 glasses of water a day to maintain optimal organ function and energy levels.
+                        </div>
+                    </div>
+
+                    <!-- Gallery -->
+                    <div class="info-card glassy-card shadow-lg p-card" style="grid-column: 1 / -1; width: 100%;">
+                        <h3 class="text-primary-dark mb-4 text-center">📸 Clinic Gallery</h3>
+                        <div class="gallery-row scroll-styled" style="display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem;">
+                            <img src="assets/clinic_gallery_1_1775124879797.png" alt="Reception" style="height: 250px; border-radius: 16px; object-fit: cover; flex: 1; min-width: 250px; border: 1px solid var(--border-color);">
+                            <img src="assets/clinic_gallery_2_1775124903553.png" alt="Consultation Room" style="height: 250px; border-radius: 16px; object-fit: cover; flex: 1; min-width: 250px; border: 1px solid var(--border-color);">
+                            <img src="assets/clinic_gallery_3_1775124926661.png" alt="Hallway" style="height: 250px; border-radius: 16px; object-fit: cover; flex: 1; min-width: 250px; border: 1px solid var(--border-color);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer style="text-align: center; padding: 3rem 2rem; color: var(--text-muted); font-size: 0.9rem;">
+                &copy; 2026 MADHUSEVA SADAN Clinic
+            </footer>
+        </section>
+
+        <!-- Doctor Authentication View -->
+        <section id="auth-view" class="view hidden centered-dev">
+            <div class="auth-card colorful-card">
+                <div class="top-nav">
+                    <button class="back-link btn-link" onclick="switchView('role')">&larr; Back</button>
+                </div>
+                <!-- Login Form -->
+                <form id="login-form">
+                    <h2>Doctor Login</h2>
+                    <div class="input-group">
+                        <label for="login-id">Doctor ID</label>
+                        <input type="text" id="login-id" required placeholder="Enter your ID">
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full shadow-effect">Sign In</button>
+                    <p class="switch-auth">New here? <a href="#" id="go-to-signup">Create an ID</a></p>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="hidden">
+                    <h2>Create Doctor ID</h2>
+                    <div class="input-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="Dr. John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-id">Choose an ID (Username)</label>
+                        <input type="text" id="signup-id" required placeholder="johndoe123">
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-password">Create Password</label>
+                        <input type="password" id="signup-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full shadow-effect">Create ID</button>
+                    <p class="switch-auth">Already have an ID? <a href="#" id="go-to-login">Sign In</a></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Patient Portal View -->
+        <section id="patient-portal-view" class="view hidden centered-dev">
+            <div class="patient-grid">
+                <div class="top-nav-grid">
+                    <button class="back-link btn-link" onclick="switchView('role')">&larr; Back to roles</button>
+                </div>
+                <div class="portal-cards-wrapper">
+                    <!-- New Patient Dev -->
+                    <div class="portal-card gradient-1 shadow-lg">
+                        <h2>New Patient</h2>
+                        <p>Request a new appointment.</p>
+                        <form id="new-patient-form">
+                            <div class="input-group light">
+                                <label for="np-name">Full Name</label>
+                                <input type="text" id="np-name" required placeholder="e.g. John Doe">
+                            </div>
+                            <div class="input-flex">
+                                <div class="input-group light">
+                                    <label for="np-age">Age</label>
+                                    <input type="number" id="np-age" required placeholder="30" min="1" max="120">
+                                </div>
+                                <div class="input-group light">
+                                    <label for="np-gender">Gender</label>
+                                    <select id="np-gender" required>
+                                        <option value="">Select...</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-group light">
+                                <label for="np-issue">Reason for Visit</label>
+                                <textarea id="np-issue" rows="3" required
+                                    placeholder="Describe your issue..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-light w-full mt-auto text-primary font-bold">Request
+                                Appointment</button>
+                        </form>
+                    </div>
+
+                    <!-- Existing Patient Dev -->
+                    <div class="portal-card gradient-2 shadow-lg">
+                        <h2>Existing Patient</h2>
+                        <p>Request a follow-up appointment.</p>
+                        <form id="existing-patient-form">
+                            <div class="input-group light">
+                                <label for="ep-id">Patient ID</label>
+                                <input type="text" id="ep-id" required placeholder="e.g. P0001">
+                            </div>
+                            <div class="input-group light">
+                                <label for="ep-issue">Reason for Visit</label>
+                                <textarea id="ep-issue" rows="6" required placeholder="Follow up checkup..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-light w-full mt-auto text-secondary font-bold">Request
+                                Appointment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard View (Vibrant) -->
+        <section id="dashboard-view" class="view hidden">
+            <header class="app-header vibrant-header">
+                <div class="header-brand">
+                    <div class="logo-small">MS</div>
+                    <h2 class="text-white">MADHUSEVA SADAN</h2>
+                </div>
+                <div class="header-user">
+                    <span id="doctor-name-display" class="badge-white">Dr. Provider</span>
+                    <button id="logout-btn" class="btn btn-danger btn-sm">Log Out</button>
+                </div>
+            </header>
+
+            <main class="dashboard-content colorful-bg">
+                <!-- Sidebar -->
+                <aside class="patient-sidebar glassy-panel">
+                    <div class="sidebar-header">
+                        <div class="sidebar-tabs">
+                            <button id="tab-patients" class="tab-btn active">Patients</button>
+                            <button id="tab-requests" class="tab-btn">Requests <span id="req-count"
+                                    class="badge count bg-danger">0</span></button>
+                        </div>
+
+                        <div id="patients-tools" class="tools-wrapper">
+                            <div class="search-box mb-2">
+                                <input type="text" id="search-patients" placeholder="Search patients...">
+                            </div>
+                            <button id="open-add-patient-modal" class="btn btn-primary btn-sm w-full text-center">+ Add
+                                New Patient</button>
+                        </div>
+                    </div>
+
+                    <!-- Patient List -->
+                    <ul id="patient-list" class="patient-list">
+                        <!-- Patient items populated by JS -->
+                    </ul>
+
+                    <!-- Request List -->
+                    <div id="request-list" class="request-list hidden">
+                        <!-- Request items populated by JS -->
+                    </div>
+                </aside>
+
+                <!-- Detail Panel -->
+                <article class="patient-detail-panel">
+                    <div id="no-selection-state" class="empty-state glassy-card">
+                        <div class="empty-icon text-primary">🩺</div>
+                        <p>Select a patient or an appointment request from the sidebar.</p>
+                    </div>
+
+                    <div id="patient-info-state" class="detail-state hidden glassy-card">
+                        <!-- Printable section Starts here -->
+                        <div id="printable-area" class="printable-area">
+                            <div class="print-header">
+                                <h1>MADHUSEVA SADAN</h1>
+                                <p>Treatment Plan</p>
+                            </div>
+
+                            <div class="patient-header-card vibrant-card-header">
+                                <div class="patient-meta">
+                                    <h2 id="detail-name" class="text-primary-dark">Patient Name</h2>
+                                    <div class="badges">
+                                        <span id="detail-age-gender" class="badge bg-secondary-light">Age /
+                                            Gender</span>
+                                        <span id="detail-id" class="badge badge-outline">ID: P0000</span>
+                                    </div>
+                                </div>
+                                <div class="patient-stats">
+                                    <p><strong>Last Visit:</strong> <span id="detail-last-visit">N/A</span></p>
+                                    <p><strong>Diagnosis:</strong> <span id="detail-diagnosis">N/A</span></p>
+                                </div>
+                            </div>
+
+                            <div class="treatment-section mt-4">
+                                <h3 class="text-primary-dark mb-2">Treatment Plan</h3>
+                                <div class="editor-container">
+                                    <textarea id="treatment-editor"
+                                        placeholder="Write treatment notes, prescriptions, and advice here..."></textarea>
+                                </div>
+                                <p class="doctor-signature">
+                                    Prescribed by: <span id="print-doctor-name"></span>
+                                    <br>Date: <span id="print-date"></span>
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Printable section Ends here -->
+
+                        <div class="action-bar border-top-light pt-4 mt-4">
+                            <button id="save-plan-btn" class="btn btn-primary shadow-effect">Save Plan</button>
+                            <button id="print-plan-btn" class="btn btn-outline print-btn">Print Plan</button>
+                        </div>
+                    </div>
+                </article>
+            </main>
+        </section>
+
+        <!-- Modals -->
+        <div id="add-patient-modal" class="modal hidden">
+            <div class="modal-wrapper">
+                <div class="modal-content colorful-card relative">
+                    <button class="modal-close" onclick="closeModal('add-patient-modal')">&times;</button>
+                    <h2 class="text-primary-dark mb-4">Add Patient Record</h2>
+                    <form id="add-patient-form">
+                        <div class="input-group">
+                            <label for="man-name">Full Name</label>
+                            <input type="text" id="man-name" required placeholder="e.g. Jane Doe">
+                        </div>
+                        <div class="input-flex">
+                            <div class="input-group">
+                                <label for="man-age">Age</label>
+                                <input type="number" id="man-age" required min="1" max="120">
+                            </div>
+                            <div class="input-group">
+                                <label for="man-gender">Gender</label>
+                                <select id="man-gender" required>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="man-diagnosis">Initial Diagnosis (Optional)</label>
+                            <input type="text" id="man-diagnosis" placeholder="e.g. Viral Fever">
+                        </div>
+                        <div class="action-bar mt-4 pt-4 border-top">
+                            <button type="button" class="btn btn-outline"
+                                onclick="closeModal('add-patient-modal')">Cancel</button>
+                            <button type="submit" class="btn btn-primary shadow-effect">Add Patient</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- We inject a variable to know when the DOM is loaded -->
+    <script src="app.js"></script>
+</body>
+
+</html>
