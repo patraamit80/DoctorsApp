@@ -10,15 +10,27 @@ let currentUser = null;
 let currentPatientId = null;
 let patients = [];
 let appointmentRequests = [];
+let visitingHours = "Mon, Wed, Fri: Morning 7:00 AM to 9:00 AM\nAlternate Days (Tue, Thu, Sat): Evening 7:00 PM to 10:00 PM";
 
 // Initialize data from local storage or set defaults
 function initData() {
   const storedPatients = localStorage.getItem('ms_patients');
   if (storedPatients) patients = JSON.parse(storedPatients);
   else { patients = [...initialPatients]; savePatients(); }
-  
+
   const storedReqs = localStorage.getItem('ms_requests');
   if (storedReqs) appointmentRequests = JSON.parse(storedReqs);
+
+  const storedHours = localStorage.getItem('ms_visiting_hours');
+  if (storedHours) visitingHours = storedHours;
+  updateVisitingHoursDisplay();
+}
+
+function updateVisitingHoursDisplay() {
+  const homeVisitingTime = document.getElementById('home-visiting-time');
+  if (homeVisitingTime) {
+    homeVisitingTime.innerHTML = `<div class="text-muted font-bold text-primary" style="white-space: pre-wrap;">${visitingHours}</div>`;
+  }
 }
 
 function savePatients() { localStorage.setItem('ms_patients', JSON.stringify(patients)); }
@@ -48,17 +60,18 @@ const ui = {
   reqCount: document.getElementById('req-count'),
   tabPatients: document.getElementById('tab-patients'),
   tabRequests: document.getElementById('tab-requests'),
+  tabSettings: document.getElementById('tab-settings'),
   patientsTools: document.getElementById('patients-tools'),
   searchPatients: document.getElementById('search-patients'),
-  
+
   // Modals
   addPatientModal: document.getElementById('add-patient-modal'),
   openAddPatientModal: document.getElementById('open-add-patient-modal'),
-  
+
   // Detail Panel
   noSelectionState: document.getElementById('no-selection-state'),
   patientInfoState: document.getElementById('patient-info-state'),
-  
+
   // Values
   detailName: document.getElementById('detail-name'),
   detailAgeGender: document.getElementById('detail-age-gender'),
@@ -66,14 +79,17 @@ const ui = {
   detailLastVisit: document.getElementById('detail-last-visit'),
   detailDiagnosis: document.getElementById('detail-diagnosis'),
   treatmentEditor: document.getElementById('treatment-editor'),
+  settingsPanel: document.getElementById('settings-panel'),
+  editVisitingHours: document.getElementById('edit-visiting-hours'),
+  saveSettingsBtn: document.getElementById('save-settings-btn'),
 }
 
-window.switchView = function(viewName) {
+window.switchView = function (viewName) {
   Object.values(views).forEach(v => { v.classList.remove('active'); v.classList.add('hidden'); });
   if (views[viewName]) { views[viewName].classList.remove('hidden'); views[viewName].classList.add('active'); }
 }
-window.closeModal = function(id) { document.getElementById(id).classList.add('hidden'); }
-window.openModal = function(id) { document.getElementById(id).classList.remove('hidden'); }
+window.closeModal = function (id) { document.getElementById(id).classList.add('hidden'); }
+window.openModal = function (id) { document.getElementById(id).classList.remove('hidden'); }
 
 function showToast(message) {
   ui.toast.textContent = message; ui.toast.classList.remove('hidden');
@@ -161,14 +177,27 @@ function loadDashboard() {
 }
 
 ui.tabPatients.addEventListener('click', () => {
-  ui.tabPatients.classList.add('active'); ui.tabRequests.classList.remove('active');
-  ui.patientList.classList.remove('hidden'); ui.requestList.classList.add('hidden');
+  ui.tabPatients.classList.add('active'); ui.tabRequests.classList.remove('active'); ui.tabSettings.classList.remove('active');
+  ui.patientList.classList.remove('hidden'); ui.requestList.classList.add('hidden'); ui.settingsPanel.classList.add('hidden');
   ui.patientsTools.classList.remove('hidden');
 });
 ui.tabRequests.addEventListener('click', () => {
-  ui.tabRequests.classList.add('active'); ui.tabPatients.classList.remove('active');
-  ui.requestList.classList.remove('hidden'); ui.patientList.classList.add('hidden');
+  ui.tabRequests.classList.add('active'); ui.tabPatients.classList.remove('active'); ui.tabSettings.classList.remove('active');
+  ui.requestList.classList.remove('hidden'); ui.patientList.classList.add('hidden'); ui.settingsPanel.classList.add('hidden');
   ui.patientsTools.classList.add('hidden');
+});
+ui.tabSettings.addEventListener('click', () => {
+  ui.tabSettings.classList.add('active'); ui.tabPatients.classList.remove('active'); ui.tabRequests.classList.remove('active');
+  ui.settingsPanel.classList.remove('hidden'); ui.patientList.classList.add('hidden'); ui.requestList.classList.add('hidden');
+  ui.patientsTools.classList.add('hidden');
+  ui.editVisitingHours.value = visitingHours;
+});
+
+ui.saveSettingsBtn.addEventListener('click', () => {
+  visitingHours = ui.editVisitingHours.value;
+  localStorage.setItem('ms_visiting_hours', visitingHours);
+  updateVisitingHoursDisplay();
+  showToast('Settings saved successfully!');
 });
 
 function updateRequestsCounter() {
@@ -263,7 +292,7 @@ function renderRequestList() {
   });
 }
 
-window.acceptNewRequest = function(idx) {
+window.acceptNewRequest = function (idx) {
   const req = appointmentRequests[idx];
   const np = { id: generateId(), name: req.name, age: req.age, gender: req.gender, diagnosis: req.issue, lastVisit: new Date().toLocaleDateString(), plan: '' };
   patients.push(np); savePatients();
@@ -271,7 +300,7 @@ window.acceptNewRequest = function(idx) {
   showToast(`Patient ${np.name} registered successfully!`);
   renderPatientList(); renderRequestList();
 }
-window.rejectRequest = function(idx) {
+window.rejectRequest = function (idx) {
   appointmentRequests.splice(idx, 1); saveRequests();
   renderRequestList();
 }
